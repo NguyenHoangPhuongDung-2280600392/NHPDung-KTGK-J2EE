@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Quản lý bác sĩ</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f7fb; }
+        h1 { color: #333; }
+        .actions { margin-bottom: 15px; }
+        .actions a { padding: 8px 12px; background: #28a745; color: white; text-decoration: none; border-radius: 4px; }
+        .actions a:hover { background: #218838; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #f2f2f2; }
+        .btn { padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer; color: white; }
+        .btn-edit { background: #007bff; }
+        .btn-delete { background: #dc3545; }
+        .pagination { margin-top: 15px; }
+        .pagination a { margin: 0 4px; text-decoration: none; padding: 5px 10px; background: #e9ecef; color: #333; border-radius: 4px; }
+        .pagination a.current { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Admin - Quản lý bác sĩ</h1>
+    <div class="actions">
+        <a th:href="@{/admin/doctors/new}">Thêm bác sĩ mới</a>
+        <a th:href="@{/doctors}" style="background:#17a2b8;">Xem trang home</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Tên</th><th>Chuyên khoa</th><th>Khoa</th><th>Ảnh</th><th>Hành động</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="doctor : ${doctors}">
+                <td th:text="${doctor.id}"></td>
+                <td th:text="${doctor.name}"></td>
+                <td th:text="${doctor.specialty}"></td>
+                <td th:text="${doctor.department.name}"></td>
+                <td><img th:src="${doctor.image}" alt="" style="height:60px;"/></td>
+                <td>
+                    <a th:href="@{/admin/doctors/edit/{id}(id=${doctor.id})}" class="btn btn-edit">Sửa</a>
+                    <form th:action="@{/admin/doctors/delete/{id}(id=${doctor.id})}" method="post" style="display:inline-block" onsubmit="return confirm('Xác nhận xóa?');">
+                        <button type="submit" class="btn btn-delete">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(doctors)}"><td colspan="6" style="text-align:center">Không có dữ liệu</td></tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <a th:if="${currentPage > 0}" th:href="@{/admin/doctors(page=${currentPage - 1})}">« Trước</a>
+        <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:href="@{/admin/doctors(page=${i})}" th:text="${i + 1}" th:classappend="${i == currentPage} ? 'current' : ''"></a>
+        <a th:if="${currentPage + 1 < totalPages}" th:href="@{/admin/doctors(page=${currentPage + 1})}">Tiếp »</a>
+    </div>
+</body>
+</html>

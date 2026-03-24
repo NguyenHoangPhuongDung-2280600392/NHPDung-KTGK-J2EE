@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Đặt Lịch Khám</title>
+<style>
+body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+h1 { color: #333; margin-bottom: 20px; text-align: center; }
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; color: #333; font-weight: bold; }
+input, button { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+button { background: #667eea; color: white; border: none; cursor: pointer; transition: 0.3s; }
+button:hover { background: #764ba2; }
+.doctor-info { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+.doctor-info h3 { margin: 0 0 10px 0; color: #667eea; }
+.doctor-info p { margin: 5px 0; color: #666; }
+a { display: block; text-align: center; margin-top: 15px; color: #667eea; text-decoration: none; }
+a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Đặt Lịch Khám</h1>
+<div class="doctor-info">
+<h3 th:text="${doctor.name}"></h3>
+<p><strong>Chuyên khoa:</strong> <span th:text="${doctor.specialty}"></span></p>
+<p><strong>Khoa:</strong> <span th:text="${doctor.department.name}"></span></p>
+</div>
+<form th:action="@{/appointments/book}" method="post">
+<div class="form-group">
+<label for="date">Ngày giờ khám:</label>
+<input type="datetime-local" id="date" name="appointmentDate" required />
+</div>
+<input type="hidden" name="doctorId" th:value="${doctor.id}" />
+<button type="submit">Xác nhận đặt lịch</button>
+</form>
+<a th:href="@{/doctors}">← Quay lại</a>
+</div>
+</body>
+</html>
